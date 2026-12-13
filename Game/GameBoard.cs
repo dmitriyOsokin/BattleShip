@@ -34,9 +34,9 @@ namespace SeaBattleApp.Game
             get
             {
                 int count = 0;
-                for (int r = 0; r < Size; r++)
-                    for (int c = 0; c < Size; c++)
-                        if (Grid[r, c] == CellState.Mine) count++;
+                // Для подсчёта важны состояния клеток, их координаты не нужны.
+                foreach (CellState state in Grid)
+                    if (state == CellState.Mine) count++;
                 return count;
             }
         }
