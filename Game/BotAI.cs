@@ -97,9 +97,9 @@ namespace SeaBattleApp.Game
 
                 // Корабли не касаются друг друга, поэтому связанные попадания относятся к одной цели.
                 var shipHits = ConnectedHits(id);
-                foreach (int hit in shipHits) _misses.Add(hit);
+                // Квадрат вокруг каждой палубы включает и саму палубу.
                 foreach (int hit in shipHits)
-                    foreach (int neighbor in NeighborsAndDiagonals(hit)) _misses.Add(neighbor);
+                    _misses.UnionWith(NeighborsAndDiagonals(hit));
                 _hits.ExceptWith(shipHits); // Другие раненые корабли остаются в памяти.
             }
             else if (result == "miss" || result == "mine" || result == "repeat")
