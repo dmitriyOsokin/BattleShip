@@ -6,6 +6,7 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{5E02958E-0571-4933-95C9-DBE47ED2F409}</ProjectGuid>
     <OutputType>WinExe</OutputType>
+    <ApplicationIcon>assets\Fleet.ico</ApplicationIcon>
     <RootNamespace>SeaBattleApp</RootNamespace>
     <AssemblyName>SeaBattleApp</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
@@ -94,6 +95,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="assets\Fleet.ico" />
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
