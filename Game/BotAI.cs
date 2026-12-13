@@ -168,13 +168,14 @@ namespace SeaBattleApp.Game
             return (gaps.Count > 0 ? gaps : ends).ToList();
         }
 
-        /// <summary>Переводит номер клетки обратно в пару из строки и столбца.</summary>
+        /// <summary>Случайно выбирает одну клетку из непустого списка целей.</summary>
         private int[] ChooseCell(List<int> candidates)
         {
             int index = Random.Next(candidates.Count);
             return Coordinate(candidates[index]);
         }
 
+        /// <summary>Переводит номер клетки обратно в пару из строки и столбца.</summary>
         private int[] Coordinate(int id) => new[] { id / _size, id % _size };
 
         /// <summary>Возвращает клетки сверху, снизу, слева и справа в пределах поля.</summary>

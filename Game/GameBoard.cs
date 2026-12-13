@@ -8,7 +8,6 @@ namespace SeaBattleApp.Game
     public sealed class GameBoard
     {
         private static readonly Random Random = new Random();
-        private bool IsLargeBoard => Size >= 17; // От размера зависят флот и число мин.
 
         /// <summary>Количество клеток по одной стороне поля.</summary>
         public int Size { get; }
@@ -51,7 +50,7 @@ namespace SeaBattleApp.Game
 
         /// <summary>Возвращает длины всех кораблей. Одно число в массиве соответствует одному кораблю.</summary>
         public int[] GetFleet() => IsLargeBoard
-            ? new[] { 5, 4, 4, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1 }
+            ? new[] { 5, 4, 4, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1 } // 17×17. Каждое число задаёт длину одного корабля.
             : new[] { 4, 3, 3, 2, 2, 2, 1, 1, 1, 1 };
 
         /// <summary>Проверяет перед началом боя состав флота, целостность кораблей и количество мин.</summary>
@@ -253,5 +252,8 @@ namespace SeaBattleApp.Game
 
         /// <summary>Проверяет, попадают ли строка и столбец в границы массива.</summary>
         private bool Inside(int r, int c) => r >= 0 && c >= 0 && r < Size && c < Size;
+
+        // От размера зависят длина кораблей, состав флота и лимит мин.
+        private bool IsLargeBoard => Size >= 17;
     }
 }
