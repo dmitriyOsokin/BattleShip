@@ -315,9 +315,9 @@ namespace SeaBattleApp
         /// <summary>Обрабатывает выстрел любой стороны, проверяет победу и определяет следующий ход.</summary>
         private void ResolveShot(int row, int col)
         {
-            bool byPlayer = _playerTurn;
+            bool byPlayer = _playerTurn; // Запоминаем стрелявшего до передачи хода.
             var target = byPlayer ? _enemy : _player; // Стреляем по полю соперника.
-            var view = byPlayer ? _enemyView : _playerView;
+            var view = byPlayer ? _enemyView : _playerView; // Эффект показываем на поле цели.
             string result = target.Shoot(row, col);
             // Боту сообщаем только итог его выстрела и длину потопленного корабля.
             if (!byPlayer) _bot.OnResult(row, col, result, target.LastSunkLength);
@@ -347,7 +347,7 @@ namespace SeaBattleApp
                 default: outcome = "выстрел"; break;
             }
             _status.Text = (byPlayer ? "Твой выстрел" : "Выстрел бота") + $" в {coordinate} — {outcome}.";
-            // Игрок ждёт одну секунду, бот — 1,4 секунды. За это время успевает прозвучать эффект.
+            // Пауза зависит от того, кто стреляет следующим. Интервал задан в миллисекундах.
             _turnTimer.Interval = _playerTurn ? 1000 : 1400;
             _turnTimer.Start();
             RefreshHud();
