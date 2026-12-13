@@ -58,11 +58,13 @@ namespace SeaBattleApp.Game
         public bool IsReady(bool withMines)
         {
             // Сортируем длины, потому что игрок может ставить корабли в любом порядке.
-            return Ships.Select(ship => ship.Length).OrderByDescending(length => length).SequenceEqual(GetFleet())
-                // Каждый корабль должен быть целым и занимать свои клетки на поле.
-                && Ships.All(ship => ship.Hits.Count == 0 && ship.Cells.Count == ship.Length
-                    && ship.Cells.All(cell => Grid[cell[0], cell[1]] == CellState.Ship))
-                && MinesPlaced == (withMines ? MineCapacity : 0);
+            var lengths = Ships.Select(ship => ship.Length).OrderByDescending(length => length);
+            if (!lengths.SequenceEqual(GetFleet())) return false;
+
+            if (MinesPlaced != (withMines ? MineCapacity : 0)) return false;
+            // Каждый корабль должен быть целым и занимать свои клетки на поле.
+            return Ships.All(ship => ship.Hits.Count == 0 && ship.Cells.Count == ship.Length
+                    && ship.Cells.All(cell => Grid[cell[0], cell[1]] == CellState.Ship));
         }
 
         /// <summary>Очищает клетки и список кораблей перед новой расстановкой.</summary>
