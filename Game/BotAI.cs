@@ -47,14 +47,21 @@ namespace SeaBattleApp.Game
             if (level == 1) // На среднем уровне сначала пробуем соседей попадания.
                 return ChooseCell(adjacent.Count > 0 ? adjacent : unknown);
 
-            // На сложном уровне перебираем возможные положения каждого оставшегося корабля.
+            return ChooseHardTarget(unknown, adjacent);
+        }
+
+        /// <summary>Оценивает, сколько вариантов расстановки проходит через каждую клетку.</summary>
+        private int[] ChooseHardTarget(List<int> unknown, List<int> adjacent)
+        {
             var scores = new int[_size * _size];
             foreach (int length in _remainingShips)
                 for (int r = 0; r < _size; r++)
                     for (int c = 0; c < _size; c++)
                         foreach (bool horizontal in new[] { true, false })
                         {
-                            var cells = new List<int>(); bool valid = true, touchesHit = false;
+                            var cells = new List<int>();
+                            bool valid = true;
+                            bool touchesHit = false;
                             for (int k = 0; k < length; k++)
                             {
                                 int nr = r + (horizontal ? 0 : k), nc = c + (horizontal ? k : 0);
@@ -65,7 +72,7 @@ namespace SeaBattleApp.Game
                                 else cells.Add(id);
                             }
                             // Если есть раненый корабль, рассматриваем варианты, которые проходят через попадание.
-                            if (valid && (!_hits.Any() || touchesHit))
+                            if (valid && (_hits.Count == 0 || touchesHit))
                                 foreach (int id in cells) scores[id]++;
                         }
 
