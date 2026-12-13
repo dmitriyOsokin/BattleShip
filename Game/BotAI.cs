@@ -37,10 +37,10 @@ namespace SeaBattleApp.Game
             // Если направление корабля уже известно, продолжаем ряд на любом уровне сложности.
             var lineTargets = GetLineTargets(unknown);
             if (lineTargets.Count > 0)
-                return Coordinate(lineTargets[Random.Next(lineTargets.Count)]);
+                return ChooseCell(lineTargets);
 
             if (level <= 0) // На лёгком уровне выбираем случайную непроверенную клетку.
-                return Coordinate(unknown[Random.Next(unknown.Count)]);
+                return ChooseCell(unknown);
 
             // Берём соседей всех попаданий. Distinct убирает повторяющиеся клетки.
             var adjacent = _hits.SelectMany(Neighbors).Where(unknown.Contains).Distinct().ToList();
@@ -73,7 +73,7 @@ namespace SeaBattleApp.Game
             int max = unknown.Max(i => scores[i]);
             var best = unknown.Where(i => scores[i] == max).ToList();
             if (_hits.Count > 0 && max == 0 && adjacent.Count > 0) best = adjacent;
-            return Coordinate(best[Random.Next(best.Count)]);
+            return ChooseCell(best);
         }
 
         /// <summary>Запоминает результат хода и исключает клетки, в которые больше не нужно стрелять.</summary>
@@ -162,6 +162,12 @@ namespace SeaBattleApp.Game
         }
 
         /// <summary>Переводит номер клетки обратно в пару из строки и столбца.</summary>
+        private int[] ChooseCell(List<int> candidates)
+        {
+            int index = Random.Next(candidates.Count);
+            return Coordinate(candidates[index]);
+        }
+
         private int[] Coordinate(int id) => new[] { id / _size, id % _size };
 
         /// <summary>Возвращает клетки сверху, снизу, слева и справа в пределах поля.</summary>
