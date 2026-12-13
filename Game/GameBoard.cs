@@ -201,8 +201,17 @@ namespace SeaBattleApp.Game
             if (!Inside(row, col)) return "invalid";
             CellState current = Grid[row, col];
             if (!CanShoot(row, col)) return "repeat";
-            if (current == CellState.Mine) { Grid[row, col] = CellState.Detonated; return "mine"; }
-            if (current == CellState.Empty) { Grid[row, col] = CellState.Miss; return "miss"; }
+            // Мина меняет только свою клетку. Соседей закрываем лишь у потопленного корабля.
+            if (current == CellState.Mine)
+            {
+                Grid[row, col] = CellState.Detonated;
+                return "mine";
+            }
+            if (current == CellState.Empty)
+            {
+                Grid[row, col] = CellState.Miss;
+                return "miss";
+            }
 
             // Находим корабль, в список клеток которого входит выбранная позиция.
             Ship ship = Ships.First(s => s.Cells.Any(p => p[0] == row && p[1] == col));
