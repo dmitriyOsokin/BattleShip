@@ -99,7 +99,7 @@ namespace SeaBattleApp.Game
         /// <summary>Размещает корабль, только если подходят сразу все его клетки.</summary>
         public bool PlaceShip(int row, int col, int length, bool horizontal)
         {
-            if (length < 1 || !CanPlace(row, col, length, horizontal)) return false;
+            if (!CanPlace(row, col, length, horizontal)) return false;
             var ship = new Ship(length);
             for (int i = 0; i < length; i++)
             {
