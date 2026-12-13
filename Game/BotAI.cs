@@ -45,7 +45,7 @@ namespace SeaBattleApp.Game
             // Берём соседей всех попаданий. Distinct убирает повторяющиеся клетки.
             var adjacent = _hits.SelectMany(Neighbors).Where(unknown.Contains).Distinct().ToList();
             if (level == 1) // На среднем уровне сначала пробуем соседей попадания.
-                return Coordinate(adjacent.Count > 0 ? adjacent[Random.Next(adjacent.Count)] : unknown[Random.Next(unknown.Count)]);
+                return ChooseCell(adjacent.Count > 0 ? adjacent : unknown);
 
             // На сложном уровне перебираем возможные положения каждого оставшегося корабля.
             var scores = new int[_size * _size];
