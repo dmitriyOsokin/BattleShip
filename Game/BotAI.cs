@@ -18,8 +18,11 @@ namespace SeaBattleApp.Game
         public void Reset(int size, IEnumerable<int> fleet)
         {
             _size = size;
-            _remainingShips.Clear(); _remainingShips.AddRange(fleet);
-            _hits.Clear(); _misses.Clear();
+            // Бот знает длины кораблей, но не получает их координаты.
+            _remainingShips.Clear();
+            _remainingShips.AddRange(fleet);
+            _hits.Clear();
+            _misses.Clear();
         }
 
         /// <summary>Возвращает строку и столбец для следующего хода или null, если клеток не осталось.</summary>
