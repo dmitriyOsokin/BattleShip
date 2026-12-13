@@ -132,7 +132,8 @@ namespace SeaBattleApp.Game
             for (int i = 0; i < count && free.Count > 0; i++)
             {
                 int pick = Random.Next(free.Count);
-                var cell = free[pick]; free.RemoveAt(pick); // Не дадим выбрать эту клетку дважды.
+                var cell = free[pick];
+                free.RemoveAt(pick); // Не дадим выбрать эту клетку дважды.
                 Grid[cell[0], cell[1]] = CellState.Mine;
             }
         }
