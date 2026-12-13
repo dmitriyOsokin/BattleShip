@@ -393,8 +393,10 @@ namespace SeaBattleApp
             {
                 // Внизу окна показываем оба флота и общее число выстрелов.
                 _fleetLabel.Text = $"Твой флот  {_player.ShipsAfloat}/{total}     •     Противник  {_enemy.ShipsAfloat}/{total}     •     Выстрелов  {_shots}";
-                _roundLabel.Text = finished ? "БОЙ ЗАВЕРШЁН" : !_playerTurn ? "ХОД ПРОТИВНИКА" :
-                    _turnTimer.Enabled ? "ПЕРЕЗАРЯДКА" : "ТВОЙ ХОД";
+                if (finished) _roundLabel.Text = "БОЙ ЗАВЕРШЁН";
+                else if (!_playerTurn) _roundLabel.Text = "ХОД ПРОТИВНИКА";
+                else if (_turnTimer.Enabled) _roundLabel.Text = "ПЕРЕЗАРЯДКА";
+                else _roundLabel.Text = "ТВОЙ ХОД";
                 _helpLabel.Text = finished ? "Итоги сражения" : "Попадание даёт ещё один выстрел";
             }
             else
