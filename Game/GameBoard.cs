@@ -233,14 +233,16 @@ namespace SeaBattleApp.Game
         {
             foreach (var cell in ship.Cells)
                 for (int dr = -1; dr <= 1; dr++)
-                        for (int dc = -1; dc <= 1; dc++)
-                        {
-                            int nr = cell[0] + dr, nc = cell[1] + dc;
-                            // Других кораблей рядом быть не может. Закрываем воду и соседние мины.
-                            if (Inside(nr, nc) && (Grid[nr, nc] == CellState.Empty || Grid[nr, nc] == CellState.Mine))
-                                Grid[nr, nc] = CellState.Blocked;
-                        }
+                    for (int dc = -1; dc <= 1; dc++)
+                    {
+                        int row = cell[0] + dr;
+                        int col = cell[1] + dc;
+                        if (!Inside(row, col)) continue;
 
+                        var state = Grid[row, col];
+                        if (state == CellState.Empty || state == CellState.Mine)
+                            Grid[row, col] = CellState.Blocked;
+                    }
         }
 
         /// <summary>Проверяет, потоплен ли весь флот. Пустое поле до расстановки не считается победой.</summary>
