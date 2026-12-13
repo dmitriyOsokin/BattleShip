@@ -221,8 +221,18 @@ namespace SeaBattleApp.Game
             {
                 LastSunkLength = ship.Length; // Эту длину бот уберёт из своего списка.
                 foreach (var cell in ship.Cells) Grid[cell[0], cell[1]] = CellState.Sunk;
-                foreach (var cell in ship.Cells)
-                    for (int dr = -1; dr <= 1; dr++)
+                BlockAround(ship);
+                return "sunk";
+            }
+            Grid[row, col] = CellState.Hit;
+            return "hit";
+        }
+
+        /// <summary>Проверяет квадрат 3×3 вокруг каждой палубы, не выходя за край поля.</summary>
+        private void BlockAround(Ship ship)
+        {
+            foreach (var cell in ship.Cells)
+                for (int dr = -1; dr <= 1; dr++)
                         for (int dc = -1; dc <= 1; dc++)
                         {
                             int nr = cell[0] + dr, nc = cell[1] + dc;
@@ -230,10 +240,7 @@ namespace SeaBattleApp.Game
                             if (Inside(nr, nc) && (Grid[nr, nc] == CellState.Empty || Grid[nr, nc] == CellState.Mine))
                                 Grid[nr, nc] = CellState.Blocked;
                         }
-                return "sunk";
-            }
-            Grid[row, col] = CellState.Hit; // Остались целые палубы, поэтому отмечаем только попадание.
-            return "hit";
+
         }
 
         /// <summary>Проверяет, потоплен ли весь флот. Пустое поле до расстановки не считается победой.</summary>
