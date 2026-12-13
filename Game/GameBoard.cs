@@ -248,6 +248,9 @@ namespace SeaBattleApp.Game
         /// <summary>Проверяет, потоплен ли весь флот. Пустое поле до расстановки не считается победой.</summary>
         public bool AllSunk() => Ships.Count > 0 && Ships.All(s => s.IsSunk);
 
+        /// <summary>Считает корабли, у которых осталась хотя бы одна целая палуба.</summary>
+        public int ShipsAfloat => Ships.Count(ship => !ship.IsSunk);
+
         /// <summary>Проверяет, попадают ли строка и столбец в границы массива.</summary>
         private bool Inside(int r, int c) => r >= 0 && c >= 0 && r < Size && c < Size;
     }
