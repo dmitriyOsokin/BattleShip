@@ -392,7 +392,7 @@ namespace SeaBattleApp
             if (battle || finished)
             {
                 // Внизу окна показываем оба флота и общее число выстрелов.
-                _fleetLabel.Text = $"Твой флот  {_player.Ships.Count(s => !s.IsSunk)}/{total}     •     Противник  {_enemy.Ships.Count(s => !s.IsSunk)}/{total}     •     Выстрелов  {_shots}";
+                _fleetLabel.Text = $"Твой флот  {_player.ShipsAfloat}/{total}     •     Противник  {_enemy.ShipsAfloat}/{total}     •     Выстрелов  {_shots}";
                 _roundLabel.Text = finished ? "БОЙ ЗАВЕРШЁН" : !_playerTurn ? "ХОД ПРОТИВНИКА" :
                     _turnTimer.Enabled ? "ПЕРЕЗАРЯДКА" : "ТВОЙ ХОД";
                 _helpLabel.Text = finished ? "Итоги сражения" : "Попадание даёт ещё один выстрел";
@@ -418,7 +418,7 @@ namespace SeaBattleApp
             RefreshHud();
             Refresh(); // Обновляем поле до появления окна с итогами.
             // Передаём итоговой форме только статистику завершённого боя.
-            using (var result = new Form3(victory, _shots, _player.Ships.Count(s => !s.IsSunk), _enemy.Ships.Count(s => !s.IsSunk)))
+            using (var result = new Form3(victory, _shots, _player.ShipsAfloat, _enemy.ShipsAfloat))
             {
                 if (result.ShowDialog(this) == DialogResult.Retry) ResetSetup();
                 else Close();
