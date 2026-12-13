@@ -166,8 +166,10 @@ namespace SeaBattleApp.Game
             while (candidates.Count > 0)
             {
                 int pick = Random.Next(candidates.Count);
-                var p = candidates[pick]; candidates.RemoveAt(pick);
-                PlaceShip(p.Item1, p.Item2, length, p.Item3);
+                var position = candidates[pick];
+                candidates.RemoveAt(pick);
+                // В кортеже хранятся строка, столбец и направление корабля.
+                PlaceShip(position.Item1, position.Item2, length, position.Item3);
                 // Метод вызывает сам себя, чтобы поставить следующий корабль.
                 if (PlaceFleet(fleet, index + 1)) return true;
                 RemoveLastShip(); // Выбранное место не подошло. Пробуем другое.
